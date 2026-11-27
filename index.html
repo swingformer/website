@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swingformer · High-quality AI Beat Saber maps</title>
+<meta name="description" content="Swingformer is an AI that listens to a song and maps it for Beat Saber. Every map it makes is labeled as AI.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/app-icon-180.png">
+<meta property="og:title" content="Swingformer">
+<meta property="og:description" content="High-quality AI Beat Saber maps.">
+<meta property="og:image" content="https://swingformer.app/assets/banner-1920x1080.png">
+<meta property="og:url" content="https://swingformer.app/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --bg: #f6f4f0; --panel: #ffffff; --line: rgba(20, 22, 29, .10);
+    --text: #14161d; --dim: #5b6070;
+    --a1: #F2A93B; --a2: #F0709A; --a3: #E0185F;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d0f14; --panel: #151821; --line: rgba(255, 255, 255, .08);
+      --text: #FFF8EB; --dim: #9096a8;
+      --a1: #FFD27A; --a2: #FFACC6; --a3: #FF2E77;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  a { color: inherit; text-decoration-color: var(--a2); text-underline-offset: 3px; }
+  a:hover { color: var(--a3); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+
+  header { padding: 22px 0; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  header img { height: 34px; width: auto; display: block; }
+  nav { display: flex; gap: 20px; font-size: 15px; }
+  nav a { text-decoration: none; color: var(--dim); }
+  nav a:hover { color: var(--text); }
+
+  .hero { position: relative; overflow: hidden; padding: 72px 0 88px; }
+  .hero h1 { font-size: clamp(36px, 7vw, 64px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 20px; max-width: 14ch; }
+  .hero h1 span {
+    background: linear-gradient(90deg, var(--a1), var(--a2) 50%, var(--a3));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p { font-size: clamp(18px, 2.4vw, 21px); color: var(--dim); max-width: 36em; margin: 0 0 32px; }
+  .bars { position: absolute; right: -40px; top: 50%; transform: translateY(-50%); display: flex; gap: 12px;
+          align-items: center; opacity: .16; pointer-events: none; }
+  .bars i { display: block; width: 14px; border-radius: 7px; background: linear-gradient(180deg, var(--a1), var(--a2), var(--a3)); }
+  @media (max-width: 1100px) { .bars { opacity: .07; } }
+
+  .buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 12px 20px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 16px;
+         border: 1px solid var(--line); background: var(--panel); }
+  .btn.main { background: linear-gradient(90deg, var(--a1), var(--a2) 50%, var(--a3)); color: #14161d; border: 0; }
+  .btn.main:hover { color: #14161d; filter: brightness(1.05); }
+
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 28px; line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.01em; }
+  .lead { color: var(--dim); max-width: 40em; margin: 0 0 28px; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 560px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px 20px; }
+  .card h3 { margin: 0 0 8px; font-size: 18px; }
+  .card p { margin: 0; color: var(--dim); font-size: 16px; }
+  .card .dot { width: 10px; height: 10px; border-radius: 50%; margin-bottom: 14px; }
+
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; max-width: 44em; }
+  .steps li { counter-increment: s; display: flex; gap: 16px; align-items: baseline; }
+  .steps li::before { content: counter(s); flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+                      font-weight: 700; font-size: 15px; background: var(--panel); border: 1px solid var(--line); }
+  .note { color: var(--dim); font-size: 15px; margin-top: 24px; }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--dim); font-size: 15px; }
+  footer .wrap { display: flex; gap: 12px 28px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  footer img { height: 28px; width: 28px; display: block; }
+  footer .links { display: flex; gap: 20px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="./" aria-label="Swingformer">
+      <picture>
+        <source srcset="assets/logo-quer.svg" media="(prefers-color-scheme: dark)">
+        <img src="assets/logo-quer-hell.svg" alt="Swingformer" width="194" height="34">
+      </picture>
+    </a>
+    <nav>
+      <a href="#what">What it does</a>
+      <a href="#requests">Requests</a>
+      <a href="https://www.youtube.com/@swingformerapp">YouTube</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="bars" aria-hidden="true" id="bars"></div>
+    <div class="wrap">
+      <h1>High-quality <span>AI</span> Beat Saber maps.</h1>
+      <p>Swingformer is an AI that listens to a song and maps it for Beat Saber: notes, arcs, chains, bombs, walls and lights.
+         Every map it makes is labeled as AI.</p>
+      <div class="buttons">
+        <a class="btn main" href="#requests">Get a map for your song</a>
+        <a class="btn" href="https://www.youtube.com/@swingformerapp">Watch on YouTube</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="what">
+    <div class="wrap">
+      <h2>What it does</h2>
+      <p class="lead">Swingformer learned mapping from tens of thousands of community maps and from how players rated and played them.
+         It writes a map from start to end, the way a mapper does, while hearing the whole song.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="dot" style="background: var(--a1)"></div>
+          <h3>Any song</h3>
+          <p>It needs only the audio. Tempo and beats are found from the music, so the map lands on the beat.</p>
+        </div>
+        <div class="card">
+          <div class="dot" style="background: var(--a2)"></div>
+          <h3>Your level</h3>
+          <p>Standard, One Saber or No Arrows, from Easy to Expert+, with a target in stars and in swings per second.</p>
+        </div>
+        <div class="card">
+          <div class="dot" style="background: var(--a3)"></div>
+          <h3>Your style</h3>
+          <p>Ask for a map in the style of an existing one. Swingformer follows its measured traits, such as speed, angles and patterns, not its notes.</p>
+        </div>
+        <div class="card">
+          <div class="dot" style="background: linear-gradient(90deg, var(--a1), var(--a3))"></div>
+          <h3>Lights and scene</h3>
+          <p>Each map comes with a light show and an environment that suit the song.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="requests">
+    <div class="wrap">
+      <h2>Requests</h2>
+      <p class="lead">We are opening Swingformer to song requests step by step. This is how it will work:</p>
+      <ol class="steps">
+        <li>You name a song by title or with a YouTube or SoundCloud link, and the level you want.</li>
+        <li>Swingformer makes three versions. You get all three, together with the settings used.</li>
+        <li>You play them on BeatSaver or as a ZIP with a playlist, on PC or Quest, and tell us which one you liked best.</li>
+      </ol>
+      <p class="note">Until the request thread opens, write to <a href="mailto:info@swingformer.app">info@swingformer.app</a>.</p>
+    </div>
+  </section>
+
+  <section id="ai">
+    <div class="wrap">
+      <h2>Always labeled as AI</h2>
+      <p class="lead">Every Swingformer map is published with the level author “Swingformer (AI)” and marked as AI-made on BeatSaver.
+         We never pass a map off as made by a person, and we never upload bot replays to leaderboards.
+         Mappers who don’t want their maps used as a style reference can tell us, and we will leave them out.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <picture>
+      <source srcset="assets/zeichen.svg" media="(prefers-color-scheme: dark)">
+      <img src="assets/zeichen-hell.svg" alt="" width="28" height="28">
+    </picture>
+    <span>Made by <a href="https://github.com/RiccoThiel">Ricco Thiel</a> · © 2026 Swingformer</span>
+    <div class="links">
+      <a href="mailto:info@swingformer.app">info@swingformer.app</a>
+      <a href="https://www.youtube.com/@swingformerapp">YouTube</a>
+      <a href="https://github.com/swingformer">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // The faint waveform behind the headline, like the bars in the logo and banner.
+  const h = [22, 50, 34, 66, 36, 58, 28, 44, 70, 40, 24, 52, 30, 62, 38, 26];
+  document.getElementById('bars').innerHTML = h.map(v => `<i style="height:${v * 4}px"></i>`).join('');
+</script>
+</body>
+</html>
