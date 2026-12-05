@@ -28,6 +28,7 @@
     </a>
     <nav>
       <a href="#what">What it does</a>
+      <a href="#how">How it works</a>
       <a href="#requests">Requests</a>
       <a href="https://www.youtube.com/@swingformerapp">YouTube</a>
     </nav>
@@ -78,6 +79,63 @@
     </div>
   </section>
 
+  <section id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="lead">Swingformer is a transformer that works like a mapper: it listens to the whole song first,
+         then writes the map from the first note to the last.</p>
+      <dl class="specs">
+        <div>
+          <dt>The whole song in view</dt>
+          <dd>The audio encoder reads the entire song at once, so the model knows where the build-ups, drops, breaks
+              and the ending are before it places the first note. While writing, it sees everything it has written so
+              far, so it can come back to its own patterns when the music repeats and vary them.</dd>
+        </div>
+        <div>
+          <dt>Architecture</dt>
+          <dd>An encoder-decoder transformer with 140 million parameters. A 6-layer audio encoder looks at the log-mel
+              spectrogram of the whole song in both directions. A 12-layer map decoder writes the map one token at a
+              time and listens to the audio through cross-attention.</dd>
+        </div>
+        <div>
+          <dt>Thinks in beats</dt>
+          <dd>Objects sit on a grid of 1/48 beat, which covers 1/16 notes and triplets. Positions in the decoder are
+              counted in beats and bars, so it knows where a phrase starts. Tempo and beat offset come from a separate
+              model of ours, trained only for that.</dd>
+        </div>
+        <div>
+          <dt>A compact map language</dt>
+          <dd>One token per note (color, position, direction), plus short token groups for arcs, chains, bombs, walls
+              and the time between objects. Every map has exactly one spelling, and every spelling turns back into a
+              v3 map without loss.</dd>
+        </div>
+        <div>
+          <dt>You set the targets</dt>
+          <dd>Level, mode, stars, swings per second, note jump speed, the object types and a style of 42 measured
+              traits go into the model as conditions. Each one can be left open or weighted more strongly with
+              classifier-free guidance.</dd>
+        </div>
+        <div>
+          <dt>What it learned from</dt>
+          <dd>About 104,000 difficulties from 61,000 community maps on BeatSaver, songs with a constant tempo, together
+              with how players rated them (votes on BeatSaver, star ratings on BeatLeader). Mirroring and tempo changes
+              add variety during training.</dd>
+        </div>
+        <div>
+          <dt>No hand-written fixes</dt>
+          <dd>The notes come straight from the model: no pattern tables, no flow repairs afterwards, no picking the best
+              of many tries. The only rules while writing are the grammar of the map language and the rules of the mode:
+              no arrows in No Arrows, no red notes in One Saber.</dd>
+        </div>
+        <div>
+          <dt>Lights and scene</dt>
+          <dd>The light show is made by a separate rule-based system from the music and the notes, the way mappers mostly
+              light their notes. The environment is chosen from the artist and the genres heard in the song.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
   <section id="requests">
     <div class="wrap">
       <h2>Requests</h2>
@@ -95,8 +153,8 @@
     <div class="wrap">
       <h2>Details</h2>
       <p class="lead">Swingformer is a small model (140 million parameters), built to run on consumer hardware: it was trained
-         on a single gaming graphics card, an RTX 4080 Super. On that card a typical song of three to four minutes with
-         three levels takes about 17 seconds, rarely more than 40.</p>
+         on a single gaming graphics card. On such a card a typical song of three to four minutes with three levels
+         takes about 17 seconds, rarely more than 40.</p>
       <p class="lead">Swingformer maps are published with the level author “Swingformer (AI)” and marked as AI-made on BeatSaver.
          We never upload bot replays to leaderboards.
          Mappers who don’t want their maps used as a style reference can tell us, and we will leave them out.</p>

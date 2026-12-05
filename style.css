@@ -62,6 +62,12 @@ h2 { font-size: 28px; line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.01e
                     font-weight: 700; font-size: 15px; background: var(--panel); border: 1px solid var(--line); }
 .note { color: var(--dim); font-size: 15px; margin-top: 24px; }
 
+.specs { margin: 0; display: grid; grid-template-columns: 1fr; gap: 0 40px; }
+@media (min-width: 760px) { .specs { grid-template-columns: repeat(2, 1fr); } }
+.specs div { padding: 18px 0; border-top: 1px solid var(--line); }
+.specs dt { font-weight: 600; margin: 0 0 6px; }
+.specs dd { margin: 0; color: var(--dim); font-size: 16px; }
+
 footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--dim); font-size: 15px; }
 footer .wrap { display: flex; gap: 12px 28px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
 footer img { height: 28px; width: 28px; display: block; }
